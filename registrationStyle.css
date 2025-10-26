@@ -1,0 +1,94 @@
+*{
+    padding: 0px;
+    margin: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e79a9a;
+}
+
+.ramesh {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(to right,#eaf1d3,#dcf17c,#d7f431);
+    background-image: url("https://img.freepik.com/free-photo/front-view-vegetable_140725-103355.jpg");
+
+}
+
+.reg-form {
+    background-color: #d3f04f;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 20, 0.8);
+    width: 400px;
+    height: 500px;
+    background: transparent;
+    backdrop-filter: blur(50px);
+    border-radius: 50px;
+    box-shadow: #dcf17c;
+    
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 20px;
+    color: rgb(19, 5, 109);
+    text-decoration: underline;
+}
+
+.fld {
+    width: 90%;
+    padding: 11px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    transition: border-color 0.3s;
+    padding-left: 20px;
+}
+
+.BTN {
+    width: 40%; 
+    padding: 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    background-color: #f89706;
+    margin-left: 7px;
+    box-shadow: 0px 0px 10px black;
+}
+
+.BTN:hover {
+    background-color: #0707f0;
+    color: #f6f6fa;
+    transform: scale(1.05);
+}
+
+.create-account {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .reg-form {
+        width: 90%;
+    }
+    
+    .BTN {
+        width: 100%; 
+        margin-bottom: 10px;
+    }
+}

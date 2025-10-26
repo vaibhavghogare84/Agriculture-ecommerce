@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="registrationStyle.css">
+</head>
+<body>
+    
+    <div class="ramesh">
+        <div class="reg-form">
+            <h2 class="heading">
+             SIGN IN
+            </h2>
+            <div class="create-account" align ="center">
+            <form autocomplete="off">
+                <input type="text" placeholder="USERNAME" class="fld" id="un"/>
+                <br><br>
+                <input type="password" placeholder="PASSWORD" class="fld" id="pwd1"/>
+                <br><br>
+                <input type="password" placeholder="CONFIRM PASSWORD" class="fld" id="pwd2"/>
+                <br><br>
+                <input type="text" placeholder="CONTACT" class="fld" id="phn"/>
+                <br><br>
+                <input type="email" placeholder="EMAIL" class="fld" id="eml"/>
+                <br><br>
+              <!---- <input type="button" value="CREATE" class="BTN" onclick="regitration()"/>-->
+                <button type="button" class="BTN" onclick="registration()">Register</button>
+                <!-- <input type="reset" value="CANCEL" class="BTN" /> -->
+                <button type="button" class="BTN" onclick="redirectToLogin()">Login</button>
+
+
+            </form>
+        </div>
+
+        </div>
+
+    </div>
+    <script type="text/javascript" src="RegistrationScript.js" >
+       
+        
+    </script>
+    <script>
+        function redirectToLogin() {
+            window.location.href = "login.html"; // Redirect to login page
+        }
+    </script>
+
+    
+</body>
+</html>
+</html>

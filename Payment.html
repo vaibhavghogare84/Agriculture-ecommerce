@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetable Shopping</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome CSS for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #28a745, #218838);
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            color: #fff !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .navbar-toggler {
+            border: none;
+            outline: none;
+        }
+
+        .cart-container {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #efe7e7;
+            padding: 15px 40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #place-order-btn {
+            width: 300px;
+            font-size: 18px;
+            padding: 10px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+            display: block;
+            /* Makes it a block element */
+            margin: 20px auto;
+            /* Centers it horizontally */
+            text-align: center;
+        }
+
+        #place-order-btn:hover {
+            background: linear-gradient(90deg, #ff3e54, #ffa940);
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #dc3545;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           
+        }
+    </style>
+    <style>
+        .footer-area {
+            font-size: 14px;
+            width: 100%;
+        }
+        .footer-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #f39c12;
+        }
+        .footer-contact li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+        .footer-contact i {
+            margin-right: 8px;
+            color: #f39c12;
+        }
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+        .social-icon {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            text-align: center;
+            line-height: 35px;
+            border-radius: 50%;
+            background: #f39c12;
+            color: #fff;
+            font-size: 16px;
+        }
+        .social-icon:hover {
+            background: #fff;
+            color: #f39c12;
+        }
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand font-weight-bold" href="#">
+            <i class="fas fa-shopping-basket"></i> AgroMart
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html">Vegetables</a></li>
+                <li class="nav-item"><a class="nav-link" href="Fruits.html">Fruits</a></li>
+                <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="MyCart.html">
+                        <i class="fas fa-shopping-cart"></i> My Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="MyAccount.html">
+                        <i class="fas fa-user"></i> My Account</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Card section -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Choose a Payment Option</h5>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action" onclick="showCard('creditCardDetails')">Credit Card</a>
+                            <a href="#" class="list-group-item list-group-item-action" onclick="showCard('debitCardDetails')">Debit Card</a>
+                            <a href="#" class="list-group-item list-group-item-action" onclick="showCard('upiDetails')">UPI</a>
+                            <a href="#" class="list-group-item list-group-item-action" onclick="showCard('cashOnDeliveryDetails')">Cash On Delivery</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!--Credit Card section -->
+    <div class="container mt-3" id="creditCardDetails" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Credit Card Details</h5>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number:</label>
+                            <input type="text" class="form-control" id="cardNumber" required placeholder="Enter card number">
+                        </div>
+                        <div class="form-group">
+                            <label for="expirationDate">Expiration Date:</label>
+                            <input type="date" class="form-control" id="expirationDate" required placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV:</label>
+                            <input type="text" class="form-control" id="cvv" required placeholder="Enter CVV">
+                        </div>
+                        <div class="form-group">
+                            <button type="button" id="place-order-btn" class="btn_btn_success_place_order_button">Place Order</button>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!-- Debit Card section -->
+      <div class="container mt-3" id="debitCardDetails" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Debit Card Details</h5>
+                        <div class="form-group">
+                            <label for="debitCardNumber">Card Number:</label>
+                            <input type="text" class="form-control" id="debitCardNumber" required placeholder="Enter card number">
+                        </div>
+                        <div class="form-group">
+                            <label for="debitExpirationDate">Expiration Date:</label>
+                            <input type="date" class="form-control" id="debitExpirationDate" required placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="debitCvv">CVV:</label>
+                            <input type="text" class="form-control" id="debitCvv" required placeholder="Enter CVV">
+                        </div>
+                        <div class="form-group">
+                            <button type="button" id="place-order-btn" class=""btn_btn_success_place_order_button >Place Order</button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI QR Code -->
+<div class="container mt-3" id="upiDetails" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">UPI QR Code</h5>
+                    <!-- UPI QR Code image or generator -->
+                <!--<img src="https://img.freepik.com/free-vector/scan-me-qr-code_78370-2915.jpg" alt="UPI QR Code" height="300px";width="300px";align-items-center><br><br>-->
+                <div class="qrcode">
+                    <img src="Image/VaibhavPhonePayScanner.jpg" alt="UPI QR Code" height="300px" width="300px">
+                </div>
+                    <div >
+                        <button type="button" id="place-order-btn" class="btn_btn_success_place_order_button" onclick="sendOrderConfirmation()" >Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cash On Delivery Details -->
+<div class="container mt-3" id="cashOnDeliveryDetails" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Payment Method - Cash On Delivery</h5>
+                    <div>
+                        <button type="button" id="place-order-btn" class="btn_btn_success_place_order_button" onclick="sendOrderConfirmation()" >Place Order</button>&nbsp;&nbsp;
+ 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap modal markup -->
+<div class="modal fade" id="orderSuccessModal" tabindex="-1" role="dialog" aria-labelledby="orderSuccessModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderSuccessModalLabel">Your Order Successful</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Congratulations! Your order has been successfully placed.<br>
+                Your Order will be diliver within 24 hours.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success">
+                    <a href="./index.html" style="color: white; text-decoration: none;">Home</a>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<br><br>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <!-- Footer Area Start -->
+   <footer class="footer-area pt-80 pb-50" style="background-color: #222; color: #fff;">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- About Section -->
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-4 footerfirst">
+                <div class="footer-logo mb-3"></div>
+                <p>We are a team of designers and developers creating high-quality themes and providing premium support.</p>
+                <ul class="footer-contact">
+                    <li><i class="fa fa-map-marker"></i> Pune, India</li>
+                    <li><i class="fa fa-phone"></i> +91 87884 60934</li>
+                    <li><i class="fa fa-phone"></i> +91 7249 60934</li>
+                    <li><i class="fa fa-envelope"></i> <a href="mailto:support@agromart.com" style="color: #fff;">support@agromart.com</a></li>
+                    <li><i class="fa fa-clock-o"></i> Mon - Sun: 9:00 AM - 9:00 PM</li>
+                </ul>
+            
+            </div>
+            <!-- Useful Links -->
+            <div class="col-lg-2 col-md-3 col-sm-6 mb-4">
+                <h4 class="footer-title">Useful Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Site Map</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">My Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Customer Service</a></li>
+                </ul>
+            </div>
+            <!-- Map Section -->
+            <div class="col-lg-6 col-md-12 col-sm-12 mb-4">
+                <h4 class="footer-title">Our Location</h4>
+                <div class="map-container" style="width: 90%; height: 250px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8393744423!2d73.824181!3d18.466212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sen!2sus!4v1618204618704!5m2!1sen!2sus" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright-area text-center pt-3" style="background-color: #111; width: 100%;">
+        <div class="container-fluid">
+            <p class="mb-0">&copy; 2025 All Rights Reserved | <a href="#" style="color: #fff;">YourCompany</a></p>
+        </div>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Your custom JavaScript -->
+<script src="script.js"></script>
+<script>
+        function showCard(cardId) {
+            var creditCardDetails = document.getElementById(cardId);
+            if (creditCardDetails.style.display === "none") {
+                creditCardDetails.style.display = "block";
+            } else {
+                creditCardDetails.style.display = "none";
+            }
+        }
+
+        // Function to show the order success modal
+        function showOrderSuccessModal() {
+            $('#orderSuccessModal').modal('show');
+        }
+        
+        // Event listeners for all "Place Order" buttons
+        var placeOrderButtons = document.querySelectorAll('.place-order-button');
+        placeOrderButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                showOrderSuccessModal(); // Show the order success modal when the button is clicked
+            });
+        });
+
+        document.getElementById('debitCardForm').addEventListener('submit', function(event) {
+                var cardNumber = document.getElementById('debitCardNumber').value;
+                var expirationDate = document.getElementById('debitExpirationDate').value;
+                var cvv = document.getElementById('debitCvv').value;
+            
+                // Check if any field is empty
+                if (!cardNumber || !expirationDate || !cvv) {
+                    alert('Please fill in all details.');
+                    event.preventDefault(); // Prevent form submission
+                }
+            });
+
+    function generateOrderID() {
+        return "ORD" + Math.floor(100000 + Math.random() * 900000); // 6-digit Order ID
+    }
+
+    function isPaymentSuccessful(paymentMethod) {
+        if (paymentMethod === "Cash On Delivery") {
+            return true; // COD always succeeds
+        }
+        if (paymentMethod === "Credit Card") {
+            return validateCardDetails("cardNumber", "expirationDate", "cvv");
+        } else if (paymentMethod === "Debit Card") {
+            return validateCardDetails("debitCardNumber", "debitExpirationDate", "debitCvv");
+        } else if (paymentMethod === "UPI Payment") {
+            return true; // Assume UPI is successful
+        }
+        return false;
+    }
+
+    function validateCardDetails(cardNumId, expDateId, cvvId) {
+        let cardNumber = document.getElementById(cardNumId).value.trim();
+        let expirationDate = document.getElementById(expDateId).value.trim();
+        let cvv = document.getElementById(cvvId).value.trim();
+
+        return (cardNumber.length >= 12 && expirationDate !== "" && cvv.length === 3);
+    }
+
+    class btn_btn_success_place_order_button{
+    constructor(userInput) {
+        this.userInput = userInput;
+        
+    }
+       
+        }
+
+    function sendOrderConfirmation() {
+        let userPhoneNumber = localStorage.getItem("userMobileNumber");
+        // Validate phone number (must be 10 digits)
+        if (!userPhoneNumber || userPhoneNumber.length < 10) {
+            alert("⚠️ Please enter a valid phone number.");
+            return;
+        }
+
+        // Ensure correct WhatsApp format (no spaces, includes country code)
+        let formattedPhoneNumber = "+91" + userPhoneNumber.replace(/\D/g, "");
+
+        // Detect selected payment method
+        let paymentMethod = "";
+        if (document.getElementById("creditCardDetails").style.display !== "none") {
+            paymentMethod = "Credit Card";
+        } else if (document.getElementById("debitCardDetails").style.display !== "none") {
+            paymentMethod = "Debit Card";
+        } else if (document.getElementById("upiDetails").style.display !== "none") {
+            paymentMethod = "UPI Payment";
+        } else if (document.getElementById("cashOnDeliveryDetails").style.display !== "none") {
+            paymentMethod = "Cash On Delivery";
+        }
+
+        // Check if payment is successful
+        if (!isPaymentSuccessful(paymentMethod)) {
+            let failedMessage = encodeURIComponent(
+                `⚠️ *Payment Failed* ⚠️\n\nYour order could not be placed as payment was not completed. Please try again.`
+            );
+            window.open(`https://wa.me/${formattedPhoneNumber}?text=${failedMessage}`, "_blank");
+            return;
+        }
+
+        // Generate order details
+        let orderID = generateOrderID();
+        let deliveryInterval = "🚚 Expected delivery in 2-3 hours"; 
+
+        // Create WhatsApp message
+        let encodedMessage = encodeURIComponent(
+            `🛒 *Order Confirmation* 🛒\n\n` +
+            `✅ *Order ID:* ${orderID}\n` +
+            `💳 *Payment Method:* ${paymentMethod}\n` +
+            `🚚 *${deliveryInterval}*\n\n` +
+            `Thank you for shopping with us! 😊`
+        );
+        
+  
+            setTimeout(() => {
+                let whatsappLink = `whatsapp://send?phone=${formattedPhoneNumber}&text=${encodedMessage}`;
+                window.location.href = whatsappLink; // Try opening in the installed app
+    
+                // Fallback to web version if the app is not installed
+                setTimeout(() => {
+                    window.open(`https://wa.me/${formattedPhoneNumber}?text=${encodedMessage}`, "_blank");
+                }, 2000);
+            },  2000); // Delay to avoid pop-up blocker
+        };
+        // // Open WhatsApp installed app
+        // let whatsappAppLink = `whatsapp://send?phone=${formattedPhoneNumber}&text=${encodedMessage}`;
+        // window.location.href = whatsappAppLink;  
+
+        // Fallback: Open WhatsApp Web if the app does not open
+        setTimeout(() => {
+            window.open(`https://wa.me/${formattedPhoneNumber}?text=${encodedMessage}`, "_blank");
+        }, 3000);
+    
+
+    
+
+// Attach event listener to Place Order button (since it's in another class)
+
+let placeOrderButton = document.getElementById("placeO");
+if (placeOrderButton) {
+    placeOrderButton.addEventListener("click", sendOrderConfirmation);
+}
+</script>
+    
+</body>
+</html>

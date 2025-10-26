@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits Shopping</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome CSS for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style type="text/css">
+        .card-img-top{
+            height: 250px;
+            width: 250px;
+
+        }
+        .quantity-container {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            font-size: 16px;
+            border: none;
+        }
+    </style>
+    <style>
+        /* General Styles */
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Poppins', sans-serif;
+        }
+    
+        /* Navbar and Top Bar Styling */
+        .navbar, .top-bar {
+            background: linear-gradient(90deg, #28a745, #218838);
+        }
+    
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    
+        .nav-link {
+            color: #fff !important;
+            font-size: 15px;
+            margin: 0 8px;
+            transition: 0.3s ease-in-out;
+            padding: 5px 10px;
+        }
+    
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+    
+        .navbar-toggler {
+            border: none;
+            outline: none;
+        }
+    
+        /* Stylish Login Button */
+        .login-btn {
+        background: linear-gradient(135deg, #ff7e00, #ff5400);
+        color: #fff;
+        border-radius: 25px;
+        font-size: 16px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+        text-transform: uppercase;
+    }
+
+    .login-btn:hover {
+        background: linear-gradient(135deg, #ff5400, #ff7e00);
+        box-shadow: 0 6px 15px rgba(255, 87, 34, 0.5);
+        transform: scale(1.05);
+    }
+    </style>
+    <!-- Footer Area End -->
+
+<style>
+    .footer-area {
+        font-size: 14px;
+    }
+    .footer-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .footer-links li {
+        list-style: none;
+        margin-bottom: 8px;
+    }
+    .footer-links a {
+        color: #ddd;
+        text-decoration: none;
+    }
+    .footer-links a:hover {
+        color: #f39c12;
+    }
+    .footer-contact li {
+        list-style: none;
+        margin-bottom: 10px;
+    }
+    .footer-contact i {
+        margin-right: 8px;
+        color: #f39c12;
+    }
+    .footer-social {
+        display: flex;
+        gap: 10px;
+    }
+    .social-icon {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        text-align: center;
+        line-height: 35px;
+        border-radius: 50%;
+        background: #f39c12;
+        color: #fff;
+        font-size: 16px;
+    }
+    .social-icon:hover {
+        background: #fff;
+        color: #f39c12;
+    }
+    .map-container {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+</head>
+<body>
+   <img src="https://w7.pngwing.com/pngs/362/518/png-transparent-fresh-vegetables-logo-design-04.png" alt=""  height="100px" width="150px" style="margin: 0.2%;z-index: 2; position: absolute; background-color: #333;"  >
+    <!-- Top Bar with Search, Login, and Cart -->
+<div class="top-bar py-2" style="background: linear-gradient(90deg, #28a745, #218838); color: white;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <!-- Search Box -->
+            <form class="d-flex w-50">
+                <input class="form-control me-2" id="searchInput" type="search" placeholder="Search AgroProducts" aria-label="Search">
+                <button class="btn btn-light" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Stylish Login Button -->
+                <a href="Registration.html" class="btn login-btn px-4 py-2 fw-bold">Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <!-- Brand with AgroMart Colors -->
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-shopping-basket"></i>
+            <span class="brand-green">Agro</span><span class="brand-red">Mart</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="Vegetables.html">Vegetables</a></li>
+                <li class="nav-item"><a class="nav-link" href="Fruits.html">Fruits</a></li>
+                <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="MyCart.html">
+                    <i class="fas fa-shopping-cart"></i> My Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="MyAccount.html">
+                    <i class="fas fa-user"></i> My Account</a></li>
+            </ul>
+            <!-- Username Display -->
+            <li class="nav-item d-flex align-items-center">
+                <span class="nav-link text-dark fw-bold ms-2" id="usernameDisplay">John Doe</span>
+            </li>
+        </div>
+    </div>
+</nav>
+
+    <!-- Fruit cards start-->
+<div class="container mt-4" id="vegetableContainer">
+    <div class="row">
+        <!-- Apple Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://thumbs.dreamstime.com/b/red-apple-isolated-clipping-path-19130134.jpg" class="card-img-top" alt="Apple">
+                <div class="card-body">
+                    <h5 class="card-title">Apple</h5>
+                    <p class="card-text">Price: 149 Rs Per Kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn me-2 flex-shrink-0" data-name="Apple" data-price="149">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pomogranate Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://s3.ap-south-1.amazonaws.com/diingdong/1592552737_25690_original.jpg" class="card-img-top" alt="Pomogranate"> 
+                <div class="card-body">
+                    <h5 class="card-title">Pomogranate</h5>
+                    <p class="card-text">Price: 249 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn me-2 flex-shrink-0" data-name="Pomogranate" data-price="249">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orange Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://media.istockphoto.com/id/185284489/photo/orange.jpg?s=612x612&w=0&k=20&c=m4EXknC74i2aYWCbjxbzZ6EtRaJkdSJNtekh4m1PspE=" class="card-img-top" alt="Orange">
+                <div class="card-body">
+                    <h5 class="card-title">Orange</h5>
+                    <p class="card-text">Price: 99 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn me-2 flex-shrink-0" data-name="Orange" data-price="99">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watermelon Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://thevegetablebazaar.in/wp-content/uploads/2022/04/watermelon1.jpg" class="card-img-top" alt="Watermelon">
+                <div class="card-body">
+                    <h5 class="card-title">Watermelon</h5>
+                    <p class="card-text">Price: 25 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn me-2 flex-shrink-0" data-name="Watermelon" data-price="25">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="row">
+        <!-- Banana Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://m.media-amazon.com/images/I/51ebZJ+DR4L.jpg" class="card-img-top" alt="Banana">
+                <div class="card-body">
+                    <h5 class="card-title">Banana</h5>
+                    <p class="card-text">Price: 59 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Banana" data-price="59">
+                            Add to Cart
+                        </button>
+                        <!-- Quantity Increment & Decrement -->
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Custard Apple Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://m.media-amazon.com/images/I/413ygiOPqtL._AC_UF1000,1000_QL80_.jpg" class="card-img-top" alt="Custard Apple">
+                <div class="card-body">
+                    <h5 class="card-title">Custard Apple</h5>
+                    <p class="card-text">Price: 99 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Custard Apple" data-price="99">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Saodilla Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://media.istockphoto.com/id/178559463/photo/sapodilla-fruits.jpg?s=612x612&w=0&k=20&c=LyeGF_7Ed2yxfyI564YyB8prQxgVcCWiUhpOoJmlFg4=" class="card-img-top" alt="Saodilla">
+                <div class="card-body">
+                    <h5 class="card-title">Saodilla</h5>
+                    <p class="card-text">Price: 99 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Saodilla" data-price="99">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Dragonfruit Card -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://cdn.pixabay.com/photo/2022/03/22/08/04/dragon-fruit-7084515_640.png" class="card-img-top" alt="Dragonfruit">
+                <div class="card-body">
+                    <h5 class="card-title">Dragonfruit</h5>
+                    <p class="card-text">Price: 199 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Dragonfruit" data-price="199">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Grapes -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://rukminim2.flixcart.com/image/850/1000/kt0enww0/plant-seed/h/h/n/25-dg-214-paudha-original-imag6fgvre6bmd5y.jpeg?q=90&crop=false" class="card-img-top" alt="Grapes">
+                <div class="card-body">
+                    <h5 class="card-title">Grapes</h5>
+                    <p class="card-text">Price: 109 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Grapes" data-price="109">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity" data-qty="1">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Guava -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://i.pinimg.com/736x/0c/7e/dc/0c7edcc7c166411876163bd3e75d8b3b.jpg" class="card-img-top" alt="Guava">
+                <div class="card-body">
+                    <h5 class="card-title">Guava</h5>
+                    <p class="card-text">Price: 149 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Guava" data-price="149">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity" data-qty="1">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Kiwi -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://img.freepik.com/free-vector/realistic-fruits-composition-with-images-whole-sliced-kiwi-fruit-blank-background-vector-illustration_1284-66048.jpg" class="card-img-top" alt="Kiwi">
+                <div class="card-body">
+                    <h5 class="card-title">Kiwi</h5>
+                    <p class="card-text">Price: 249 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Kiwi" data-price="249">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity" data-qty="1">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Mango -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2023/9/344928632/OW/RQ/XC/25352890/yellow-mango.jpeg" class="card-img-top" alt="Mango">
+                <div class="card-body">
+                    <h5 class="card-title">Mango</h5>
+                    <p class="card-text">Price: 349 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Mango" data-price="349">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity" data-qty="1">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Strawberry -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://media.istockphoto.com/id/1157946861/photo/red-berry-strawberry-isolated.webp?b=1&s=612x612&w=0&k=20&c=XE3wcq7RXc0Ce1BeaHGFvtKaAfn1Xwg59rpccfJwXrE=" class="card-img-top" alt="Strawberry">
+                <div class="card-body">
+                    <h5 class="card-title">Strawberry</h5>
+                    <p class="card-text">Price: 199 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Strawberry" data-price="199">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Pineapple -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://5.imimg.com/data5/PW/ND/MY-46595757/fresh-pineapple-281kg-29.png" class="card-img-top" alt="Pineapple">
+                <div class="card-body">
+                    <h5 class="card-title">Pineapple</h5>
+                    <p class="card-text">Price: 149 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Pineapple" data-price="149">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Dates -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://www.bigbasket.com/media/uploads/p/xl/20000727_13-fresho-dates-kimia-with-seed.jpg" class="card-img-top" alt="Dates">
+                <div class="card-body">
+                    <h5 class="card-title">Dates</h5>
+                    <p class="card-text">Price: 139 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Dates" data-price="139">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Papaya -->
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <img src="https://calicut.grandhyper.com/image/cache/catalog/products/papp-1000x1000.jpg" class="card-img-top" alt="Papaya">
+                <div class="card-body">
+                    <h5 class="card-title">Papaya</h5>
+                    <p class="card-text">Price: 99 Rs per kg</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button class="btn btn-primary addToCartBtn flex-shrink-0" data-name="Papaya" data-price="99">Add to Cart</button>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-danger decrement">-</button>
+                            <span class="mx-2 quantity">1</span>
+                            <button class="btn btn-success increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Fruit cards end-->
+
+    <!-- contact-area-end -->		
+    <!-- Footer Area Start -->
+   <footer class="footer-area pt-80 pb-50" style="background-color: #222; color: #fff;">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- About Section -->
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-4 footerfirst">
+                <div class="footer-logo mb-3"></div>
+                <p>We are a team of designers and developers creating high-quality themes and providing premium support.</p>
+                <ul class="footer-contact">
+                    <li><i class="fa fa-map-marker"></i> Pune, India</li>
+                    <li><i class="fa fa-phone"></i> +91 87884 60934</li>
+                    <li><i class="fa fa-phone"></i> +91 7249 60934</li>
+                    <li><i class="fa fa-envelope"></i> <a href="mailto:support@agromart.com" style="color: #fff;">support@agromart.com</a></li>
+                    <li><i class="fa fa-clock-o"></i> Mon - Sun: 9:00 AM - 9:00 PM</li>
+                </ul>
+                <ul class="footer-social mt-3">
+                    <li><a href="#" class="social-icon"><i class="fa fa-facebook"></i></a></li>
+                    <li><a href="#" class="social-icon"><i class="fa fa-twitter"></i></a></li>
+                    <li><a href="#" class="social-icon"><i class="fa fa-youtube"></i></a></li>
+                    <li><a href="#" class="social-icon"><i class="fa fa-instagram"></i></a></li>
+                    <li><a href="#" class="social-icon"><i class="fa fa-linkedin"></i></a></li>
+                </ul>
+            </div>
+            <!-- Useful Links -->
+            <div class="col-lg-2 col-md-3 col-sm-6 mb-4">
+                <h4 class="footer-title">Useful Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Site Map</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">My Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Customer Service</a></li>
+                </ul>
+            </div>
+            <!-- Map Section -->
+            <div class="col-lg-6 col-md-12 col-sm-12 mb-4">
+                <h4 class="footer-title">Our Location</h4>
+                <div class="map-container" style="width: 90%; height: 250px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8393744423!2d73.824181!3d18.466212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sen!2sus!4v1618204618704!5m2!1sen!2sus" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright-area text-center pt-3" style="background-color: #111; width: 100%;">
+        <div class="container-fluid">
+            <p class="mb-0">&copy; 2025 All Rights Reserved | <a href="#" style="color: #fff;">YourCompany</a></p>
+        </div>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Your custom JavaScript -->
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll(".quantity-control").forEach(control => {
+                const decrementBtn = control.querySelector(".decrement");
+                const incrementBtn = control.querySelector(".increment");
+                const quantityDisplay = control.querySelector(".quantity");
+    
+                decrementBtn.addEventListener("click", function() {
+                    let qty = parseInt(quantityDisplay.innerText);
+                    if (qty > 1) {
+                        qty--;
+                        quantityDisplay.innerText = qty;
+                    }
+                });
+    
+                incrementBtn.addEventListener("click", function() {
+                    let qty = parseInt(quantityDisplay.innerText);
+                    qty++;
+                    quantityDisplay.innerText = qty;
+                });
+            });
+        });
+    </script>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    function searchVegetables() {
+    var input, filter, cards, cardBody, cardTitle, i;
+    input = document.getElementById("searchInput");
+    filter = input.value.toUpperCase();  // Convert the search text to uppercase for case-insensitive matching
+    cards = document.getElementsByClassName("card");
+
+    // Hide all cards initially
+    for (i = 0; i < cards.length; i++) {
+        cards[i].style.display = "none";
+    }
+
+    // Loop through the cards and show the ones that match the search query
+    var found = false; // Flag to track if a match is found
+    for (i = 0; i < cards.length; i++) {
+        cardBody = cards[i].getElementsByClassName("card-body")[0];
+        cardTitle = cardBody.getElementsByClassName("card-title")[0];
+
+        // If the card title matches the search query, display the card
+        if (cardTitle.innerText.toUpperCase().indexOf(filter) > -1) {
+            cards[i].style.display = "";
+            found = true; // Mark that we found a match
+        }
+    }
+
+    // If no matching card is found, you can show a message
+    if (!found) {
+        alert("No items found!");
+    }
+}
+
+    </script>
+    <!-- JavaScript for incrementing/decrementing count -->
+
+ 
+
+    <script>
+        // Function to handle adding items to the cart
+        $(document).ready(function() {
+            $('.addToCartBtn').click(function() {
+                var itemName = $(this).data('name');
+                var itemPrice = $(this).data('price');
+                
+                // Get the corresponding quantity
+                var quantityElement = $(this).closest('.card-body').find('.quantity');
+                var itemQuantity = parseInt(quantityElement.text()); // Get selected quantity
+    
+                var cartItem = {
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: itemQuantity
+                };
+    
+                // Retrieve existing cart items from localStorage
+                var existingCartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    
+                // Check if the item is already in the cart
+                var existingItemIndex = existingCartItems.findIndex(function(item) {
+                    return item.name === itemName;
+                });
+    
+                // If the item is already in the cart, update its quantity
+                if (existingItemIndex !== -1) {
+                    existingCartItems[existingItemIndex].quantity += itemQuantity;
+                } else {
+                    // Otherwise, add the new item to the cart
+                    existingCartItems.push(cartItem);
+                }
+    
+                // Store updated cart items back to localStorage
+                localStorage.setItem('cartItems', JSON.stringify(existingCartItems));
+    
+                // Provide visual feedback (optional)
+                alert(`${itemQuantity} ${itemName}(s) added to cart!`);
+            });
+        });
+    </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const username = localStorage.getItem("username");
+
+        if (username) {
+            document.getElementById("usernameDisplay").textContent = `Hello, ${username}`;
+        }
+    });
+</script>
+
+</body>
+</html>

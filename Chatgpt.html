@@ -1,0 +1,131 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save for Later</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .product-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            background: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .card-body {
+            padding: 15px;
+            text-align: center;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .product-price {
+            color: #28a745;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .save-later-btn, .move-to-cart-btn {
+            border-radius: 25px;
+            font-size: 14px;
+            padding: 8px 14px;
+            width: 48%;
+        }
+        .badge-offer {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff5722;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .product-category {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Your Saved Items</h2>
+        <div class="row" id="saveForLaterList">
+            <!-- Saved Items will be added dynamically here -->
+        <!-- </div>
+    </div> -->
+
+    <!-- <script>
+        let savedItems = [
+            { id: 1, name: "Fresh Tomatoes", price: "$2.99", img: "https://via.placeholder.com/220", offer: "10% OFF", category: "Vegetables" },
+            { id: 2, name: "Organic Bananas", price: "$1.99", img: "https://via.placeholder.com/220", offer: "5% OFF", category: "Fruits" },
+            { id: 3, name: "Green Bell Pepper", price: "$1.49", img: "https://via.placeholder.com/220", offer: "8% OFF", category: "Vegetables" },
+            { id: 4, name: "Juicy Apples", price: "$3.99", img: "https://via.placeholder.com/220", offer: "12% OFF", category: "Fruits" },
+            { id: 5, name: "Carrots", price: "$2.59", img: "https://via.placeholder.com/220", offer: "7% OFF", category: "Vegetables" }
+        ];
+
+        function renderSaveForLater() {
+            const container = document.getElementById("saveForLaterList");
+            container.innerHTML = "";
+            savedItems.forEach(item => {
+                container.innerHTML += `
+                    <div class="col-md-4 mb-4">
+                        <div class="card product-card">
+                            <span class="badge-offer">${item.offer}</span>
+                            <img src="${item.img}" class="product-img" alt="${item.name}">
+                            <div class="card-body">
+                                <h5 class="product-name">${item.name}</h5>
+                                <p class="product-category">${item.category}</p>
+                                <p class="product-price">${item.price}</p>
+                                <div class="btn-container">
+                                    <button class="btn btn-success move-to-cart-btn" onclick="moveToCart(${item.id})">Move to Cart</button>
+                                    <button class="btn btn-danger save-later-btn" onclick="removeFromSave(${item.id})">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function moveToCart(id) {
+            savedItems = savedItems.filter(item => item.id !== id);
+            renderSaveForLater();
+            alert("Item moved to cart!");
+        }
+
+        function removeFromSave(id) {
+            savedItems = savedItems.filter(item => item.id !== id);
+            renderSaveForLater();
+        }
+
+        document.addEventListener("DOMContentLoaded", renderSaveForLater);
+    </script>
+</body>
+</html> -->
